@@ -81,6 +81,23 @@ tr.dqrow td{text-decoration:line-through;color:var(--muted)}
 .champ .nm{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(34px,9vw,56px);line-height:1;overflow-wrap:anywhere}
 .champ .km{font-family:var(--display);font-weight:700;font-size:30px;font-variant-numeric:tabular-nums}.champ .km small{font-size:16px;color:var(--muted)}
 .champ .meta{color:var(--muted);font-size:14px}.champ .gift{margin-top:6px;font-size:13px;background:var(--surface);border:1px dashed var(--gold);border-radius:6px;padding:6px 12px}
+.cert-btn{align-self:center;font:600 15px var(--body);color:var(--surface);background:var(--gold);border:0;border-radius:999px;padding:12px 22px;cursor:pointer;min-height:44px}.cert-btn:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.cert{position:fixed;inset:0;z-index:100;width:100vw;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;background:#f6efdc;color:#2a2214;padding:max(2.2vmin,env(safe-area-inset-top,0px)) max(2.2vmin,env(safe-area-inset-right,0px)) max(2.2vmin,env(safe-area-inset-bottom,0px)) max(2.2vmin,env(safe-area-inset-left,0px));overflow:hidden}
+.cert[hidden]{display:none}
+.cert-frame{position:relative;width:100%;height:100%;border:.9vmin solid #b88a12;outline:.3vmin solid #b88a12;outline-offset:-2.2vmin;border-radius:1.2vmin;background:radial-gradient(90% 70% at 50% 35%,#fffaf0,#f6efdc 70%);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:4vmin 5vmin;box-shadow:inset 0 0 8vmin rgba(184,138,18,.25)}
+.cert-frame .eb{font:700 2.6vmin var(--display);letter-spacing:.4em;text-transform:uppercase;color:#8a6508}
+.cert-frame .ti{font:800 9.5vmin/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#b88a12;margin:0}
+.cert-frame .sub{font-size:2.6vmin;color:#5c4d2e}
+.cert-frame .crown{font-size:8vmin;line-height:1}
+.cert-frame .av{width:22vmin;height:22vmin;font-size:9vmin;box-shadow:0 0 0 .8vmin #b88a12,0 0 4vmin rgba(184,138,18,.5);background:#efe4c4;color:#8a6508}
+.cert-frame .nm{font:800 clamp(7vmin,11vmin,12vmin)/1 var(--display);text-transform:uppercase;letter-spacing:.03em;overflow-wrap:anywhere;max-width:100%}
+.cert-frame .km{font:800 8vmin/1 var(--display);font-variant-numeric:tabular-nums;color:#b88a12}.cert-frame .km small{font-size:3.4vmin;color:#5c4d2e;margin-left:.6vmin}
+.cert-frame .meta{font-size:2.8vmin;color:#5c4d2e}
+.cert-frame .gift{font-size:2.6vmin;border:.3vmin dashed #b88a12;border-radius:1vmin;padding:1.2vmin 2.4vmin;background:rgba(255,255,255,.6);max-width:100%}
+.cert-frame .sig{display:flex;justify-content:space-between;gap:6vmin;width:100%;max-width:80vmin;font-size:2.2vmin;color:#5c4d2e}.cert-frame .sig span{flex:1;border-top:.25vmin solid #8a6508;padding-top:.8vmin}
+.cert-x{position:absolute;top:max(1.6vmin,env(safe-area-inset-top,0px));right:max(1.6vmin,env(safe-area-inset-right,0px));z-index:2;width:6vmin;height:6vmin;min-width:40px;min-height:40px;border-radius:50%;border:.3vmin solid #b88a12;background:rgba(255,250,240,.85);color:#8a6508;font:600 3vmin/1 var(--body);cursor:pointer;opacity:.6}
+@media (orientation:landscape){.cert-frame{padding:3vmin 5vmin}.cert-frame .ti{font-size:8vmin}.cert-frame .av{width:17vmin;height:17vmin;font-size:7vmin}.cert-frame .crown{font-size:6vmin}.cert-frame .nm{font-size:10vmin}.cert-frame .km{font-size:7vmin}}
+@media (prefers-reduced-motion:no-preference){.cert-frame .crown{animation:bob 2.4s ease-in-out infinite}}
 @keyframes bob{50%{transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.champ .crown{animation:none}}
 .hof-rest{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hof-rest .pod{padding:16px 8px}.hof-rest .pod .av{width:68px;height:68px}
@@ -104,8 +121,9 @@ tr.dqrow td{text-decoration:line-through;color:var(--muted)}
 <section><h2 style="margin-bottom:12px">Bảng xếp hạng</h2><div class="lanes" id="lanes"></div></section>
 <section><h2 style="margin-bottom:12px">Nhật ký chạy</h2><div class="log"><table><thead><tr><th>Ngày</th><th>Thành viên</th><th class="r">Km</th><th class="r">Pace</th><th class="r">Thời gian</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="note" style="margin-top:10px" id="foot"></p></section>
-<section class="hof"><div class="hof-head"><div class="eyebrow">Bảng vinh danh</div><h2>Run Cup · 17–30.11</h2><p class="note" id="hofnote"></p></div><div id="champ"></div><div class="hof-rest" id="hofrest"></div><div id="dqsec" hidden><h3>Phòng truyền thống</h3><div id="dq"></div></div></section>
+<section class="hof"><div class="hof-head"><div class="eyebrow">Bảng vinh danh</div><h2>Run Cup · 17–30.11</h2><p class="note" id="hofnote"></p></div><div id="champ"></div><button type="button" class="cert-btn" id="certbtn" hidden>🏆 Mở bằng khen toàn màn hình</button><div class="hof-rest" id="hofrest"></div><div id="dqsec" hidden><h3>Phòng truyền thống</h3><div id="dq"></div></div></section>
 </div>
+<div class="cert" id="cert" role="dialog" aria-modal="true" aria-label="Bằng khen" hidden></div>
 <script>
 var START=new Date(2026,11,1),END=new Date(2026,11,31,23,59,59);var S1A=new Date(2026,10,17),S1B=new Date(2026,10,30,23,59,59);
 function dt(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
@@ -137,7 +155,16 @@ if(dqHtml){document.getElementById('dq').innerHTML=dqHtml;document.getElementByI
 var S1=season(S1A,S1B).R.filter(function(r){return r.km>0}),C=S1[0];
 if(C){document.getElementById('champ').innerHTML='<div class="champ"><div class="crown">👑</div>'+av(C.id,C.n)+'<span class="tt">QUÁN QUÂN</span><div class="nm">'+esc(C.n)+'</div><div class="km">'+C.km.toFixed(2)+'<small>km</small></div><div class="meta">'+C.runs+' buổi · pace '+pace(C.km,C.s)+'</div><div class="gift">Phần thưởng: 1 buổi chơi net + tiền mì trứng + 1 chai Tài Lộc</div></div>';
 document.getElementById('hofrest').innerHTML=S1.slice(1,3).map(function(r,i){return'<div class="pod p'+(i+2)+'"><span class="medal">HẠNG '+(i+2)+'</span>'+av(r.id,r.n)+'<div class="nm">'+esc(r.n)+'</div><div class="km">'+r.km.toFixed(2)+'<small>km</small></div></div>'}).join('');
-document.getElementById('hofnote').textContent='Giải đầu tiên · hai tuần · '+S1.reduce(function(t,r){return t+r.km},0).toFixed(1)+' km cả nhóm'}
+document.getElementById('hofnote').textContent='Giải đầu tiên · hai tuần · '+S1.reduce(function(t,r){return t+r.km},0).toFixed(1)+' km cả nhóm';
+var cert=document.getElementById('cert'),certbtn=document.getElementById('certbtn');
+cert.innerHTML='<button type="button" class="cert-x" id="certx" aria-label="Đóng">✕</button><div class="cert-frame"><div class="eb">12A1 · Run Cup</div><h2 class="ti">Bằng khen</h2><div class="sub">Nhà vô địch giải chạy 17–30.11.2026</div><div class="crown">👑</div>'+av(C.id,C.n)+'<div class="nm">'+esc(C.n)+'</div><div class="km">'+C.km.toFixed(2)+'<small>km</small></div><div class="meta">'+C.runs+' buổi · pace '+pace(C.km,C.s)+'</div><div class="gift">Phần thưởng: 1 buổi chơi net + tiền mì trứng + 1 chai Tài Lộc</div><div class="sig"><span>Ban tổ chức</span><span>Nhà vô địch</span></div></div>';
+function certOpen(){cert.hidden=false;document.body.style.overflow='hidden';try{var r=cert.requestFullscreen||cert.webkitRequestFullscreen;if(r){var q=r.call(cert);if(q&&q.catch)q.catch(function(){})}}catch(e){}document.getElementById('certx').focus()}
+function certClose(){cert.hidden=true;document.body.style.overflow='';try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();else if(document.webkitFullscreenElement&&document.webkitExitFullscreen)document.webkitExitFullscreen()}catch(e){}certbtn.focus()}
+certbtn.hidden=false;certbtn.onclick=certOpen;document.getElementById('certx').onclick=certClose;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!cert.hidden)certClose()});
+function certFs(){if(!document.fullscreenElement&&!document.webkitFullscreenElement&&!cert.hidden){cert.hidden=true;document.body.style.overflow=''}}
+document.addEventListener('fullscreenchange',certFs);document.addEventListener('webkitfullscreenchange',certFs);
+}
 document.getElementById('foot').textContent='Cập nhật từ feed club Strava lúc '+new Date(D.updated).toLocaleString('vi-VN')+'. Tính cả chạy bộ và đi bộ, từ 01/12 đến 31/12.';
 }
 </script></body></html>
