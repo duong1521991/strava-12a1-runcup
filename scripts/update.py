@@ -96,9 +96,28 @@ def profile_entries(aid):
     return []
 
 
+def club_member_ids():
+    """Danh sách thành viên club, để quét cả người mới (chưa có hoạt động nào trong data.json)."""
+    ids = []
+    try:
+        for page in range(1, 6):
+            t = get(f"https://www.strava.com/clubs/{CLUB}/members?page={page}", "text/html, application/json")
+            found = [i for i in re.findall(r"/athletes/(\d+)", t) if i not in ids]
+            if not found:
+                break
+            ids += found
+    except Exception as ex:
+        print(f"Không lấy được danh sách thành viên club: {ex}")
+    return ids
+
+
 entries = list(feed["entries"])
-for m in list(members.values()):
-    entries += profile_entries(m["id"])
+scan = list(members)
+for i in club_member_ids():
+    if i not in scan:
+        scan.append(i)
+for aid in scan:
+    entries += profile_entries(aid)
 
 new = 0
 for e in entries:
