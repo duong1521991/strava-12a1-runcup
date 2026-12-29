@@ -133,7 +133,8 @@ function pace(km,s){var p=s/km,m=Math.floor(p/60),x=Math.round(p%60);return m+':
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 Promise.all([fetch('data.json?'+Date.now()).then(function(r){return r.json()}),fetch('avatars.json').then(function(r){return r.json()})]).then(function(x){render(x[0],x[1])}).catch(function(e){document.getElementById('foot').textContent='Không tải được dữ liệu: '+e});
 function render(D,AV){
-var ALL=D.members,A=D.activities,TODAY=new Date();
+var FROM={'136755294':'2026-12-30'};/* Kevin: quên tắt app khi lên xe 29/12, tính từ 30/12 */
+var ALL=D.members,A=D.activities.filter(function(a){return!(FROM[a.m]&&a.d<FROM[a.m])}),TODAY=new Date();
 var DQ={'33785926':'Bật chế độ chạy bộ trên xe đạp, tự thú ngay trong ngày. Được giữ lại làm kỷ niệm.'};
 var M=ALL.filter(function(k){return!DQ[k.id]});
 function av(id,n){var m=ALL.filter(function(k){return k.id===id})[0]||{};var src=AV[id]||m.avatar;return src?'<img class="av" alt="" referrerpolicy="no-referrer" src="'+esc(src)+'">':'<span class="av">'+esc(n.trim().charAt(0).toUpperCase())+'</span>'}
